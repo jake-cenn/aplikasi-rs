@@ -32,7 +32,7 @@ button, input, select, textarea { font: inherit; }
 .brand-copy small { color: #92a0b2; font-size: 8px; font-weight: 700; letter-spacing: 1.05px; }
 .nav-label { margin: 51px 10px 12px; color: #9aa7b6; font-size: 10px; font-weight: 700; letter-spacing: 1.1px; }
 .main-nav { display: grid; gap: 7px; }
-.nav-item { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 9px; color: #77869a; font-size: 13px; font-weight: 600; text-decoration: none; }
+.nav-item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 9px; background: transparent; color: #77869a; cursor: pointer; font-size: 13px; font-weight: 600; text-align: left; }
 .nav-item:hover { background: #f7f8fc; color: var(--blue); }
 .nav-item.is-active { color: var(--blue); background: #eef2ff; }
 .nav-icon { width: 19px; text-align: center; font-size: 17px; }
@@ -113,6 +113,9 @@ td:first-child { color: #536fda; font-weight: 600; }
 .gender-tag { background: #f3f5f9; color: #63738a; }
 .clinic-tag.general { background: #e8f7f2; color: #168873; }
 .clinic-tag.dental { background: #fff4e5; color: #b47527; }
+.service-tag { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 20px; font-size: 9px; }
+.service-tag.outpatient { background: #e8f7f2; color: #168873; }
+.service-tag.inpatient { background: #eef1ff; color: #536fda; }
 .delete-button { padding: 6px 9px; border: 1px solid #f2dadd; border-radius: 6px; background: #fff7f7; color: #c44f5b; cursor: pointer; font-size: 9px; font-weight: 600; }
 .delete-button:hover { border-color: #e8bfc4; background: #ffeded; }
 .empty-row td { height: 180px; text-align: center; white-space: normal; }
@@ -137,7 +140,7 @@ td:first-child { color: #536fda; font-weight: 600; }
   .sidebar { position: static; width: 100%; height: auto; padding: 14px 18px; border-right: 0; border-bottom: 1px solid #edf0f5; }
   .brand { padding: 0; }
   .nav-label, .sidebar-note, .sidebar-footer { display: none; }
-  .main-nav { grid-template-columns: repeat(2, max-content); gap: 7px; margin-top: 13px; }
+  .main-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 13px; }
   .nav-item { min-height: 35px; padding: 0 10px; font-size: 11px; }
   .main-content { min-height: auto; margin-left: 0; padding: 0 20px 22px; }
   .topbar { height: 55px; }

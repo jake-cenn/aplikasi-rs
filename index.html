@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f4f7fb">
-  <title>Aplikasi RS — Dashboard Data Pasien</title>
+  <title>Aplikasi RS — Dashboard Pelayanan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -19,23 +19,25 @@
         <span class="brand-copy"><strong>medika</strong><small>PORTAL RUMAH SAKIT</small></span>
       </a>
 
-      <div class="nav-label">MENU</div>
-      <nav class="main-nav">
-        <a class="nav-item is-active" href="#dashboard"><span class="nav-icon" aria-hidden="true">▦</span>Dashboard</a>
-        <a class="nav-item" href="#pasien"><span class="nav-icon" aria-hidden="true">♡</span>Data Pasien</a>
+      <div class="nav-label">MENU UTAMA</div>
+      <nav class="main-nav" aria-label="Menu aplikasi">
+        <button class="nav-item is-active" type="button" data-page-target="dashboard-page" aria-current="page"><span class="nav-icon" aria-hidden="true">▦</span>Dashboard</button>
+        <button class="nav-item" type="button" data-page-target="outpatient-page"><span class="nav-icon" aria-hidden="true">＋</span>Rawat Jalan</button>
+        <button class="nav-item" type="button" data-page-target="inpatient-page"><span class="nav-icon" aria-hidden="true">▣</span>Rawat Inap</button>
+        <button class="nav-item" type="button" data-page-target="patients-page"><span class="nav-icon" aria-hidden="true">♡</span>Database Pasien</button>
       </nav>
 
       <div class="sidebar-note">
         <span class="note-icon" aria-hidden="true">✦</span>
         <strong>Pelayanan lebih baik</strong>
-        <p>Kelola informasi pasien dengan mudah dan teratur.</p>
+        <p>Kelola pelayanan dan data pasien secara teratur.</p>
       </div>
       <div class="sidebar-footer"><span class="status-dot"></span> Sistem beroperasi</div>
     </aside>
 
-    <main class="main-content" id="dashboard">
+    <main class="main-content">
       <header class="topbar">
-        <div class="breadcrumb">Beranda <span>/</span> Dashboard</div>
+        <div class="breadcrumb"><span>Beranda</span><span>/</span><strong id="breadcrumb-current">Dashboard</strong></div>
         <div class="profile">
           <span class="profile-avatar" aria-hidden="true">AD</span>
           <span class="profile-copy"><strong>Administrator</strong><small>Petugas rumah sakit</small></span>
@@ -43,106 +45,158 @@
         </div>
       </header>
 
-      <section class="page-heading">
-        <div>
-          <p class="eyebrow">RINGKASAN HARI INI</p>
-          <h1>Aplikasi RS <span>— Dashboard Data Pasien</span></h1>
-          <p class="page-subtitle">Pantau dan kelola data pasien dengan lebih praktis.</p>
+      <section class="page-view" id="dashboard-page" data-page="Dashboard">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">RINGKASAN PELAYANAN</p>
+            <h1>Dashboard <span>— Rekapitulasi Pelayanan</span></h1>
+            <p class="page-subtitle">Ringkasan pelayanan rawat jalan dan rawat inap yang telah dicatat.</p>
+          </div>
+          <div class="today-chip"><span aria-hidden="true">◷</span><span class="today-date">Hari ini</span></div>
         </div>
-        <div class="today-chip"><span aria-hidden="true">◷</span><span id="today-date">Hari ini</span></div>
-      </section>
 
-      <section class="summary-grid" aria-label="Ringkasan pasien">
-        <article class="summary-card total-card">
-          <div class="card-topline"><span>Total Pasien</span><span class="summary-icon people-icon" aria-hidden="true">♙</span></div>
-          <div class="summary-value" id="total-patients">0</div>
-          <div class="summary-caption"><span class="caption-dot"></span>Pasien terdaftar</div>
-        </article>
-        <article class="summary-card">
-          <div class="card-topline"><span>Poli Umum</span><span class="summary-icon general-icon" aria-hidden="true">✚</span></div>
-          <div class="summary-value" id="general-patients">0</div>
-          <div class="summary-caption">Pasien memilih Poli Umum</div>
-        </article>
-        <article class="summary-card">
-          <div class="card-topline"><span>Poli Gigi</span><span class="summary-icon dental-icon" aria-hidden="true">✧</span></div>
-          <div class="summary-value" id="dental-patients">0</div>
-          <div class="summary-caption">Pasien memilih Poli Gigi</div>
-        </article>
-      </section>
+        <section class="summary-grid" aria-label="Rekapitulasi pelayanan">
+          <article class="summary-card total-card">
+            <div class="card-topline"><span>Total Pelayanan</span><span class="summary-icon people-icon" aria-hidden="true">▤</span></div>
+            <div class="summary-value" id="total-services">0</div>
+            <div class="summary-caption"><span class="caption-dot"></span>Pelayanan tercatat</div>
+          </article>
+          <article class="summary-card">
+            <div class="card-topline"><span>Rawat Jalan</span><span class="summary-icon general-icon" aria-hidden="true">＋</span></div>
+            <div class="summary-value" id="outpatient-count">0</div>
+            <div class="summary-caption">Kunjungan rawat jalan</div>
+          </article>
+          <article class="summary-card">
+            <div class="card-topline"><span>Rawat Inap</span><span class="summary-icon dental-icon" aria-hidden="true">▣</span></div>
+            <div class="summary-value" id="inpatient-count">0</div>
+            <div class="summary-caption">Perawatan rawat inap</div>
+          </article>
+        </section>
 
-      <section class="workspace-grid" id="pasien">
-        <article class="panel form-panel">
+        <article class="panel dashboard-panel">
           <div class="panel-heading">
-            <div class="heading-icon form-heading-icon" aria-hidden="true">＋</div>
-            <div><h2>Tambah Pasien</h2><p>Lengkapi informasi pasien baru</p></div>
-          </div>
-          <form id="patient-form">
-            <div class="form-row">
-              <label class="field">
-                <span>Nomor Rekam Medis <span class="required">*</span></span>
-                <input type="text" name="medical-record" placeholder="Contoh: RM-2024-001" required>
-              </label>
-              <label class="field">
-                <span>Nama Lengkap <span class="required">*</span></span>
-                <input type="text" name="full-name" placeholder="Masukkan nama pasien" required>
-              </label>
-            </div>
-            <div class="form-row">
-              <label class="field">
-                <span>Tanggal Lahir <span class="required">*</span></span>
-                <input type="date" name="birth-date" required>
-              </label>
-              <label class="field">
-                <span>Jenis Kelamin <span class="required">*</span></span>
-                <select name="gender" required>
-                  <option value="" disabled selected>Pilih jenis kelamin</option>
-                  <option value="Laki-laki">Laki-laki</option>
-                  <option value="Perempuan">Perempuan</option>
-                </select>
-              </label>
-            </div>
-            <label class="field">
-              <span>Poli Tujuan <span class="required">*</span></span>
-              <select name="clinic" required>
-                <option value="" disabled selected>Pilih poli tujuan</option>
-                <option value="Poli Umum">Poli Umum</option>
-                <option value="Poli Gigi">Poli Gigi</option>
-              </select>
-            </label>
-            <label class="field">
-              <span>Keluhan <span class="optional">(opsional)</span></span>
-              <textarea name="complaint" rows="3" placeholder="Jelaskan keluhan pasien..."></textarea>
-            </label>
-            <button class="save-button" type="submit"><span aria-hidden="true">＋</span> Simpan Data Pasien</button>
-            <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
-          </form>
-        </article>
-
-        <article class="panel patients-panel">
-          <div class="panel-heading patients-heading">
             <div class="heading-icon patients-heading-icon" aria-hidden="true">▤</div>
-            <div><h2>Daftar Pasien</h2><p>Data pasien yang telah terdaftar</p></div>
-            <span class="patient-count" id="table-count">0 pasien</span>
+            <div><h2>Pelayanan Terbaru</h2><p>Rekap aktivitas dari rawat jalan dan rawat inap</p></div>
+            <span class="patient-count" id="service-count">0 pelayanan</span>
           </div>
-          <div class="table-scroll" role="region" aria-label="Daftar pasien terdaftar" tabindex="0">
+          <div class="table-scroll" role="region" aria-label="Rekap pelayanan terbaru" tabindex="0">
             <table>
-              <thead>
-                <tr>
-                  <th scope="col">NO. RM</th>
-                  <th scope="col">NAMA PASIEN</th>
-                  <th scope="col">JENIS KELAMIN</th>
-                  <th scope="col">POLI TUJUAN</th>
-                  <th scope="col">AKSI</th>
-                </tr>
-              </thead>
-              <tbody id="patient-list">
-                <tr class="empty-row"><td colspan="5"><span class="empty-icon" aria-hidden="true">♧</span><strong>Belum ada data pasien</strong><span>Pasien yang disimpan akan tampil di sini.</span></td></tr>
-              </tbody>
+              <thead><tr><th scope="col">TANGGAL</th><th scope="col">JENIS PELAYANAN</th><th scope="col">NO. RM</th><th scope="col">NAMA PASIEN</th><th scope="col">DETAIL</th></tr></thead>
+              <tbody id="dashboard-service-list"><tr class="empty-row"><td colspan="5"><span class="empty-icon" aria-hidden="true">♧</span><strong>Belum ada pelayanan</strong><span>Catat pelayanan melalui menu Rawat Jalan atau Rawat Inap.</span></td></tr></tbody>
             </table>
           </div>
-          <div class="table-footer"><span><span class="footer-indicator"></span>Data pasien terbaru</span><span id="footer-count">Menampilkan 0 data</span></div>
+          <div class="table-footer"><span><span class="footer-indicator"></span>Semua jenis pelayanan</span><span id="service-footer-count">Menampilkan 0 pelayanan</span></div>
         </article>
       </section>
+
+      <section class="page-view" id="outpatient-page" data-page="Rawat Jalan" hidden>
+        <div class="page-heading">
+          <div><p class="eyebrow">PENCATATAN LAYANAN</p><h1>Rawat Jalan</h1><p class="page-subtitle">Catat kunjungan pasien ke poli rawat jalan.</p></div>
+          <div class="today-chip"><span aria-hidden="true">◷</span><span class="today-date">Hari ini</span></div>
+        </div>
+        <div class="workspace-grid service-workspace">
+          <article class="panel form-panel">
+            <div class="panel-heading">
+              <div class="heading-icon form-heading-icon" aria-hidden="true">＋</div>
+              <div><h2>Tambah Kunjungan</h2><p>Lengkapi detail pelayanan rawat jalan</p></div>
+            </div>
+            <form id="outpatient-form">
+              <label class="field"><span>Pasien <span class="required">*</span></span><select name="patient" id="outpatient-patient" required><option value="" disabled selected>Pilih pasien</option></select></label>
+              <div class="form-row">
+                <label class="field"><span>Tanggal Kunjungan <span class="required">*</span></span><input type="date" name="service-date" required></label>
+                <label class="field"><span>Poli Tujuan <span class="required">*</span></span><select name="clinic" required><option value="" disabled selected>Pilih poli</option><option value="Poli Umum">Poli Umum</option><option value="Poli Gigi">Poli Gigi</option></select></label>
+              </div>
+              <label class="field"><span>Keluhan</span><textarea name="complaint" rows="3" placeholder="Jelaskan keluhan pasien..."></textarea></label>
+              <button class="save-button" type="submit"><span aria-hidden="true">＋</span> Simpan Pelayanan</button>
+              <p class="form-feedback" id="outpatient-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </article>
+          <article class="panel">
+            <div class="panel-heading patients-heading">
+              <div class="heading-icon patients-heading-icon" aria-hidden="true">▤</div>
+              <div><h2>Riwayat Rawat Jalan</h2><p>Pelayanan yang telah dicatat</p></div>
+              <span class="patient-count" id="outpatient-table-count">0 kunjungan</span>
+            </div>
+            <div class="table-scroll" role="region" aria-label="Riwayat rawat jalan" tabindex="0">
+              <table><thead><tr><th scope="col">TANGGAL</th><th scope="col">NO. RM</th><th scope="col">NAMA PASIEN</th><th scope="col">POLI</th></tr></thead><tbody id="outpatient-list"></tbody></table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page-view" id="inpatient-page" data-page="Rawat Inap" hidden>
+        <div class="page-heading">
+          <div><p class="eyebrow">PENCATATAN LAYANAN</p><h1>Rawat Inap</h1><p class="page-subtitle">Catat pasien yang menjalani perawatan rawat inap.</p></div>
+          <div class="today-chip"><span aria-hidden="true">◷</span><span class="today-date">Hari ini</span></div>
+        </div>
+        <div class="workspace-grid service-workspace">
+          <article class="panel form-panel">
+            <div class="panel-heading">
+              <div class="heading-icon form-heading-icon" aria-hidden="true">▣</div>
+              <div><h2>Tambah Perawatan</h2><p>Lengkapi detail pelayanan rawat inap</p></div>
+            </div>
+            <form id="inpatient-form">
+              <label class="field"><span>Pasien <span class="required">*</span></span><select name="patient" id="inpatient-patient" required><option value="" disabled selected>Pilih pasien</option></select></label>
+              <div class="form-row">
+                <label class="field"><span>Tanggal Masuk <span class="required">*</span></span><input type="date" name="service-date" required></label>
+                <label class="field"><span>Ruang Perawatan <span class="required">*</span></span><select name="room" required><option value="" disabled selected>Pilih ruang</option><option value="Kelas I">Kelas I</option><option value="Kelas II">Kelas II</option><option value="Kelas III">Kelas III</option><option value="ICU">ICU</option></select></label>
+              </div>
+              <label class="field"><span>Diagnosis / Catatan</span><textarea name="notes" rows="3" placeholder="Tambahkan diagnosis atau catatan..."></textarea></label>
+              <button class="save-button" type="submit"><span aria-hidden="true">＋</span> Simpan Pelayanan</button>
+              <p class="form-feedback" id="inpatient-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </article>
+          <article class="panel">
+            <div class="panel-heading patients-heading">
+              <div class="heading-icon patients-heading-icon" aria-hidden="true">▤</div>
+              <div><h2>Riwayat Rawat Inap</h2><p>Pelayanan yang telah dicatat</p></div>
+              <span class="patient-count" id="inpatient-table-count">0 pasien</span>
+            </div>
+            <div class="table-scroll" role="region" aria-label="Riwayat rawat inap" tabindex="0">
+              <table><thead><tr><th scope="col">TANGGAL MASUK</th><th scope="col">NO. RM</th><th scope="col">NAMA PASIEN</th><th scope="col">RUANG</th></tr></thead><tbody id="inpatient-list"></tbody></table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page-view" id="patients-page" data-page="Database Pasien" hidden>
+        <div class="page-heading">
+          <div><p class="eyebrow">DATA MASTER</p><h1>Database Pasien</h1><p class="page-subtitle">Kelola data pasien yang digunakan untuk pencatatan pelayanan.</p></div>
+          <div class="today-chip"><span aria-hidden="true">◷</span><span class="today-date">Hari ini</span></div>
+        </div>
+        <div class="workspace-grid">
+          <article class="panel form-panel">
+            <div class="panel-heading">
+              <div class="heading-icon form-heading-icon" aria-hidden="true">＋</div>
+              <div><h2>Tambah Pasien</h2><p>Lengkapi informasi dasar pasien</p></div>
+            </div>
+            <form id="patient-form">
+              <div class="form-row">
+                <label class="field"><span>Nomor Rekam Medis <span class="required">*</span></span><input type="text" name="medical-record" placeholder="Contoh: RM-2024-001" required></label>
+                <label class="field"><span>Nama Lengkap <span class="required">*</span></span><input type="text" name="full-name" placeholder="Masukkan nama pasien" required></label>
+              </div>
+              <div class="form-row">
+                <label class="field"><span>Tanggal Lahir <span class="required">*</span></span><input type="date" name="birth-date" required></label>
+                <label class="field"><span>Jenis Kelamin <span class="required">*</span></span><select name="gender" required><option value="" disabled selected>Pilih jenis kelamin</option><option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option></select></label>
+              </div>
+              <button class="save-button" type="submit"><span aria-hidden="true">＋</span> Simpan Data Pasien</button>
+              <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </article>
+          <article class="panel patients-panel">
+            <div class="panel-heading patients-heading">
+              <div class="heading-icon patients-heading-icon" aria-hidden="true">♡</div>
+              <div><h2>Daftar Pasien</h2><p>Database pasien terdaftar</p></div>
+              <span class="patient-count" id="table-count">0 pasien</span>
+            </div>
+            <div class="table-scroll" role="region" aria-label="Daftar pasien" tabindex="0">
+              <table><thead><tr><th scope="col">NO. RM</th><th scope="col">NAMA PASIEN</th><th scope="col">TANGGAL LAHIR</th><th scope="col">JENIS KELAMIN</th><th scope="col">AKSI</th></tr></thead><tbody id="patient-list"></tbody></table>
+            </div>
+            <div class="table-footer"><span><span class="footer-indicator"></span>Data pasien</span><span id="footer-count">Menampilkan 0 data</span></div>
+          </article>
+        </div>
+      </section>
+
       <footer class="page-footer">© <span id="current-year"></span> Medika — Sistem Informasi Rumah Sakit</footer>
     </main>
   </div>
