@@ -1,3 +1,9 @@
+const loginForm = document.querySelector("#login-form");
+const loginScreen = document.querySelector("#login-screen");
+const appShell = document.querySelector("#app-shell");
+const loginFeedback = document.querySelector("#login-feedback");
+const demoCredentials = { username: "admin", password: "RSCT2026!" };
+
 const patientForm = document.querySelector("#patient-form");
 const patientList = document.querySelector("#patient-list");
 const outpatientForm = document.querySelector("#outpatient-form");
@@ -8,6 +14,31 @@ const outpatientServices = [];
 const inpatientServices = [];
 
 const patientFeedback = document.querySelector("#form-feedback");
+
+loginForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const formData = new FormData(loginForm);
+  const username = formData.get("username").trim();
+  const password = formData.get("password");
+
+  if (username !== demoCredentials.username || password !== demoCredentials.password) {
+    loginFeedback.textContent = "Username atau password tidak sesuai.";
+    return;
+  }
+
+  loginFeedback.textContent = "";
+  loginForm.reset();
+  loginScreen.hidden = true;
+  appShell.hidden = false;
+});
+
+document.querySelector("#logout-button").addEventListener("click", () => {
+  appShell.hidden = true;
+  loginFeedback.textContent = "";
+  loginScreen.hidden = false;
+  loginForm.elements.username.focus();
+});
 
 function localDateValue(date = new Date()) {
   const year = date.getFullYear();

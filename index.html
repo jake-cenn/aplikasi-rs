@@ -4,19 +4,49 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f4f7fb">
-  <title>Aplikasi RS — Dashboard Pelayanan</title>
+  <title>RSCT — Sistem Informasi Rumah Sakit</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar" aria-label="Navigasi utama">
-      <a class="brand" href="#" aria-label="Aplikasi RS, beranda">
+  <section class="login-screen" id="login-screen">
+    <div class="login-card">
+      <a class="brand login-brand" href="#" aria-label="RSCT">
         <span class="brand-mark" aria-hidden="true">+</span>
-        <span class="brand-copy"><strong>medika</strong><small>PORTAL RUMAH SAKIT</small></span>
+        <span class="brand-copy"><strong>RSCT</strong><small>RUMAH SAKIT CIREBON TIMUR</small></span>
+      </a>
+      <p class="eyebrow">SELAMAT DATANG</p>
+      <h1>Masuk ke RSCT</h1>
+      <p class="page-subtitle">Gunakan akun demo untuk membuka sistem pelayanan.</p>
+      <form id="login-form" class="login-form">
+        <label class="field">
+          <span>Username</span>
+          <input type="text" name="username" autocomplete="username" placeholder="Masukkan username" required>
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" name="password" autocomplete="current-password" placeholder="Masukkan password" required>
+        </label>
+        <button class="save-button" type="submit">Masuk</button>
+        <p class="form-feedback login-feedback" id="login-feedback" role="alert" aria-live="polite"></p>
+      </form>
+      <div class="demo-account">
+        <strong>Akun demo</strong>
+        <span>Username: <code>admin</code></span>
+        <span>Password: <code>RSCT2026!</code></span>
+      </div>
+      <p class="login-disclaimer">Login demo sisi browser, bukan autentikasi aman untuk data pasien nyata.</p>
+    </div>
+  </section>
+
+  <div class="app-shell" id="app-shell" hidden>
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <a class="brand" href="#" aria-label="RSCT, beranda">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span class="brand-copy"><strong>RSCT</strong><small>RUMAH SAKIT CIREBON TIMUR</small></span>
       </a>
 
       <div class="nav-label">MENU UTAMA</div>
@@ -40,8 +70,8 @@
         <div class="breadcrumb"><span>Beranda</span><span>/</span><strong id="breadcrumb-current">Dashboard</strong></div>
         <div class="profile">
           <span class="profile-avatar" aria-hidden="true">AD</span>
-          <span class="profile-copy"><strong>Administrator</strong><small>Petugas rumah sakit</small></span>
-          <span class="profile-chevron" aria-hidden="true">⌄</span>
+          <span class="profile-copy"><strong>Administrator</strong><small>Akun demo</small></span>
+          <button class="logout-button" id="logout-button" type="button">Keluar</button>
         </div>
       </header>
 
@@ -197,7 +227,7 @@
         </div>
       </section>
 
-      <footer class="page-footer">© <span id="current-year"></span> Medika — Sistem Informasi Rumah Sakit</footer>
+      <footer class="page-footer">© <span id="current-year"></span> RSCT — Rumah Sakit Cirebon Timur</footer>
     </main>
   </div>
 </body>

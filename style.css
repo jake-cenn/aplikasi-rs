@@ -16,8 +16,23 @@
 html { min-width: 320px; scroll-behavior: smooth; }
 body { margin: 0; min-width: 320px; color: var(--ink); background: var(--canvas); }
 button, input, select, textarea { font: inherit; }
+[hidden] { display: none !important; }
 
 .app-shell { min-height: 100vh; }
+.login-screen { display: grid; min-height: 100vh; place-items: center; padding: 24px; background: radial-gradient(ellipse at top right, #e8efff 0, transparent 42%), var(--canvas); }
+.login-card { width: min(100%, 420px); padding: 34px; border: 1px solid #e8edf3; border-radius: 16px; background: #fff; box-shadow: 0 15px 50px rgb(31 54 86 / 9%); }
+.login-brand { margin-bottom: 34px; padding: 0; }
+.login-card .eyebrow { margin-bottom: 8px; }
+.login-card h1 { margin-bottom: 7px; }
+.login-form { display: grid; gap: 16px; margin-top: 23px; }
+.login-form .save-button { margin-top: 2px; }
+.login-feedback { margin: -10px 0 0; color: #c44f5b; }
+.demo-account { display: grid; gap: 7px; margin-top: 19px; padding: 13px; border-radius: 8px; background: #f6f8fc; color: #66758a; font-size: 11px; }
+.demo-account strong { color: var(--ink); font-size: 11px; }
+.demo-account code { color: var(--blue-dark); font-family: ui-monospace, monospace; }
+.login-disclaimer { margin: 14px 0 0; color: #9aa6b4; font-size: 10px; line-height: 1.6; }
+.logout-button { padding: 7px 10px; border: 1px solid #e3e8ef; border-radius: 7px; background: #fff; color: #63738a; cursor: pointer; font-size: 10px; font-weight: 600; }
+.logout-button:hover { border-color: #ccd5e2; background: #f8f9fc; }
 .sidebar {
   position: fixed; inset: 0 auto 0 0; z-index: 2; display: flex; flex-direction: column;
   width: 244px; padding: 29px 18px 20px; background: #fff; border-right: 1px solid #edf0f5;
@@ -155,6 +170,8 @@ td:first-child { color: #536fda; font-weight: 600; }
 }
 
 @media (max-width: 520px) {
+  .login-screen { padding: 16px; }
+  .login-card { padding: 25px 21px; }
   .main-content { padding-right: 14px; padding-left: 14px; }
   .profile-copy, .profile-chevron { display: none; }
   .page-heading { gap: 10px; }
